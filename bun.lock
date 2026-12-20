@@ -14,7 +14,7 @@
     },
     "apps/desktop": {
       "name": "@agent-group/desktop",
-      "version": "0.6.5",
+      "version": "0.6.8",
       "dependencies": {
         "effect": "catalog:",
         "electron": "40.6.0",
@@ -43,7 +43,7 @@
     },
     "apps/server": {
       "name": "@agent-group/server",
-      "version": "0.6.5",
+      "version": "0.6.8",
       "dependencies": {
         "@anthropic-ai/claude-agent-sdk": "0.3.207",
         "@anthropic-ai/sdk": "^0.100.0",
@@ -84,7 +84,7 @@
     },
     "apps/web": {
       "name": "@agent-group/web",
-      "version": "0.6.5",
+      "version": "0.6.8",
       "dependencies": {
         "@agent-group/contracts": "workspace:*",
         "@agent-group/shared": "workspace:*",
@@ -156,9 +156,20 @@
         "vitest-browser-react": "^2.0.5",
       },
     },
+    "packages/agctx": {
+      "name": "agctx",
+      "version": "0.1.0",
+      "bin": {
+        "agctx": "./dist/agctx.mjs",
+      },
+      "devDependencies": {
+        "@types/node": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "packages/contracts": {
       "name": "@agent-group/contracts",
-      "version": "0.6.5",
+      "version": "0.6.8",
       "dependencies": {
         "effect": "catalog:",
       },
@@ -1181,6 +1192,8 @@
     "accepts": ["accepts@2.0.0", "", { "dependencies": { "mime-types": "^3.0.0", "negotiator": "^1.0.0" } }, "sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng=="],
 
     "acorn": ["acorn@8.16.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-UVJyE9MttOsBQIDKw1skb9nAwQuR5wuGD3+82K6JgJlm/Y+KI92oNsMNGZCYdDsVtRHSak0pcV5Dno5+4jh9sw=="],
+
+    "agctx": ["agctx@workspace:packages/agctx"],
 
     "agent-base": ["agent-base@7.1.4", "", {}, "sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ=="],
 

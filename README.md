@@ -31,6 +31,14 @@ for macOS, Windows, or Linux.
 > Agent Group is under active development. Back up important work, use version control, and review
 > agent actions before relying on it for production workflows.
 
+## Direction (December 2026)
+
+The core idea of Agent Group, explicit and inspectable Session context, now lives in
+[`agctx`](packages/agctx), a standalone protocol and CLI that works with any agent shell. Its user
+interface is the [Orca plugin](plugins/orca), which shows each worktree's context, cross-Session
+Awareness and history inside [Orca](https://github.com/stablyai/orca). The desktop app below is
+frozen; it reads and writes the same `.agent-group/` store.
+
 ## Why Agent Group
 
 Most agent tools organize work around one provider conversation. Agent Group organizes it around
