@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "agent-group-context",
+  "name": "Agent Group Context",
+  "version": "0.1.0",
+  "description": "Explicit Session context for every worktree: see what each agent keeps in context.md, what other Sessions changed, and hand a Session to another agent.",
+  "license": "MIT",
+  "repository": "https://github.com/milesradford99/agent-group",
+  "engines": {
+    "orca": ">=1.4.300"
+  },
+  "pluginApi": 1,
+  "main": "worker/main.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "context",
+        "title": "Session Context",
+        "icon": "book",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "agent-group.init",
+        "title": "Agent Group: Enable Session context for this repository",
+        "when": "workspace"
+      },
+      {
+        "id": "agent-group.sync",
+        "title": "Agent Group: Save Session context now",
+        "when": "workspace"
+      }
+    ],
+    "events": [{ "on": "workspace.changed" }, { "on": "agent.status.changed" }],
+    "statusBarItems": [
+      {
+        "id": "awareness",
+        "icon": "book",
+        "text": "Context",
+        "tooltip": "Agent Group Session context",
+        "alignment": "left"
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "agent:read" },
+    { "kind": "agent:launch" }
+  ]
+}
